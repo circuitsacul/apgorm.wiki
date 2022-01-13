@@ -1,6 +1,3 @@
-# Basic Usage
-This page gives you the basics of using `apgorm`.
-
 ## Declaring Models and a Database
 Each model should be a subclass of `apgorm.Model`, with columns declared on it as class vars.
 ```py
@@ -22,7 +19,8 @@ class Database(apgorm.Database):
     users = User  # sets the tablename to "users"
 ```
 
-Now, you can actually use the database. The first step is to connect your to your database:
+## Connecting & Migrations
+The first step after declaring your models and database is to connect to your Postgres database:
 ```py
 from pathlib import Path
 
@@ -40,4 +38,54 @@ if await db.must_apply_migrations():
     await db.apply_migrations()
 ```
 
-Now, every time you run this script, the database will check if anything has changed since the last migration was created. If it has, then it will create a new migration. It also checks the currently connected database to see if the migrations need to be applied, and then applies them if necessary. You can see some examples of migrations under the [examples folder](https://github.com/trigondev/apgorm/tree/main/examples/) under `<example name>/migrations`.
+Now, every time you run this script, the database will check if anything has changed since the last migration was created. If it has, then it will create a new migration. It also checks the currently connected database to see if the migrations need to be applied and then applies them if necessary. You can see some examples of migrations under the [examples folder](https://github.com/trigondev/apgorm/tree/main/examples/) under `<example name>/migrations`.
+
+## Using the Database
+Now you can actually use your models.
+
+Create a user:
+```py
+user = await User(name="Me").create()
+print(user)  # -> <User name:"Me">
+```
+
+Change the user name:
+```py
+user.name.v = "New Me"
+await user.save()
+print(user)  # -> <User name:"New Me">
+```
+
+Fetch the user:
+```py
+user_copy = await User.fetch(name="New Me")
+print(user_copy)  # -> <User name:"New Me"<
+```
+
+Note that "is" test fails between model copies:
+```py
+print(user_copy is user)  # -> False
+```
+
+But == tests work:
+```py
+print(user_copy == user)  # -> True
+```
+
+Also, updating one model won't update copies of it:
+```py
+user_copy.name.v = "New New Me"
+await user_copy.save()
+print(user_copy, user) # -> <User name:"New New Me"> <User name:"New Me">
+```
+
+Until you refetch:
+```py
+await user.refetch()
+print(user)  # -> <User name:"New New Me">
+```
+
+Once you're done with the model, you can delete it:
+```py
+await user.delete()
+```
