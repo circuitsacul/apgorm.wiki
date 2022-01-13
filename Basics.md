@@ -59,7 +59,7 @@ print(user)  # -> <User name:"New Me">
 Fetch the user:
 ```py
 user_copy = await User.fetch(name="New Me")
-print(user_copy)  # -> <User name:"New Me"<
+print(user_copy)  # -> <User name:"New Me">
 ```
 
 Note that "is" test fails between model copies:
