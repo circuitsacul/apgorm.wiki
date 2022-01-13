@@ -3,5 +3,6 @@
 <summary>Usage</summary>
 
 * [[Basics|Basics]]
-* [[Advanced Features|Advanced Features]]
+* [[Converters|Converters]]
+* [[Validators|Validators]]
 </details
