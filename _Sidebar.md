@@ -1,1 +1,1 @@
-[[apgorm|Home]]
+[[Home|Home]]
