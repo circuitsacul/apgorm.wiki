@@ -1,4 +1,3 @@
-# Converters
 `apgorm` has support for python-side converters. Essentially, Postgres will store one value (say, an integer) but your python code can work with an IntEnum or IntFlag.
 
 It's important to note that field defaults have to be of the type actually sent to postgres. So, if you have a converter that converts integers to strings when sent to postgres, then your default would have to be a string, not an integer.
