@@ -1,2 +1,4 @@
 - [[Home|Home]]
-- [[Basics|Basics]]
+- Usage
+  - [[Basics|Basics]]
+  - [[Advanced Features|Advanced Features]]
