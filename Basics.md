@@ -1,4 +1,4 @@
-## Declaring Models and a Database
+## Declaring Models
 Each model should be a subclass of `apgorm.Model`, with columns declared on it as class vars.
 ```py
 import apgorm
@@ -19,7 +19,7 @@ class Database(apgorm.Database):
     users = User  # sets the tablename to "users"
 ```
 
-## Connecting & Migrations
+## Setup & Migrations
 The first step after declaring your models and database is to connect to your Postgres database:
 ```py
 from pathlib import Path
