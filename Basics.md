@@ -85,7 +85,7 @@ await user.refetch()
 print(user)  # -> <User name:"New New Me">
 ```
 
-Once you're done with the model, you can delete it:
+Deleting a row is done with `.delete()`:
 ```py
 await user.delete()
 ```
