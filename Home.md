@@ -15,3 +15,6 @@
 There are a few [examples](https://github.com/trigondev/apgorm/tree/main/examples/) that can be run with `python -m examples.<example name>`. Make sure you have a Postgres database created with the name "apgorm_testing_database".
 
 There are also examples that can be found in this wiki.
+
+## Contributing
+PRs are welcome, but make sure to read the [contribution guidelines](https://github.com/trigondev/apgorm/tree/main/CONTRIBUTING.md).
