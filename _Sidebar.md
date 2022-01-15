@@ -5,4 +5,5 @@
 * [[Basics|Basics]]
 * [[Converters|Converters]]
 * [[Validators|Validators]]
+* [[Migrations|Migrations]]
 </details>
