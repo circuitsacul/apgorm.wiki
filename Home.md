@@ -17,4 +17,4 @@ There are a few [examples](https://github.com/trigondev/apgorm/tree/main/example
 There are also examples that can be found in this wiki.
 
 ## Contributing
-PRs are welcome, but make sure to read the [contribution guidelines](https://github.com/trigondev/apgorm/tree/main/CONTRIBUTING.md).
+PRs are welcome, but make sure to read the [contribution guidelines](https://github.com/trigondev/.github/tree/main/CONTRIBUTING.md).
