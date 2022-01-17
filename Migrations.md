@@ -26,4 +26,4 @@ ALTER TABLE users ALTER COLUMN name SET DATA TYPE VARCHAR(64) USING name::VARCHA
 ```
 Now, you can call `await db.apply_migrations()` and the datatype will be changed.
 
-IMPORTANT: If you call `await db.apply_migrations()` *before* modifying `migrations.sql`, you won't be able to re-apply the migration (since apgorm things it has been applied). If you did this by accident, you can run `DELETE FROM _migrations WHERE id_=<id of migration>` and then rerun `db.apply_migrations(). This is also a good reason to never modify or delete an existing migration folder.
+IMPORTANT: If you call `await db.apply_migrations()` *before* modifying `migrations.sql`, you won't be able to re-apply the migration (since apgorm thinks it has been applied). If you did this by accident, you can run `DELETE FROM _migrations WHERE id_=<id of migration>` and then rerun `db.apply_migrations(). This is also a good reason to never modify or delete an existing migration folder.
