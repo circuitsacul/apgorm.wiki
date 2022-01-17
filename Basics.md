@@ -22,9 +22,7 @@ class Database(apgorm.Database):
 ## Setup & Migrations
 The first step after declaring your models and database is to connect to your Postgres database:
 ```py
-from pathlib import Path
-
-db = Database(Path("path/to/migrations/folder"))
+db = Database("path/to/migrations/folder")
 await db.connect(database="my_database_name", user="...", password="...")
 ```
 
