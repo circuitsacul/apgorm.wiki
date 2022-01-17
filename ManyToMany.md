@@ -58,13 +58,13 @@ some_game = await Game.fetch()  # just returns the first row found
 users = await some_game.users.fectchmany()
 ```
 
-# Create a game and add Circuit to it:
+Create a game and add Circuit to it:
 ```py
 new_game = await Game().create()  # id_ is a Serial, so postgres gives it a default value
 await circuit.games.add(new_game)  # actually just creates a Player. In fact, this even returns the created player
 ```
 
-# Remove circuit from new_game
+Remove circuit from new_game
 ```py
 await new_game.users.remove(circuit)
 ```
