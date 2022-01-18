@@ -3,6 +3,7 @@ Nearly every decent ORM supports simple ManyToMany (SQLAlchemy, TortoiseORM, etc
 
  1. Requiring users to create the middle table allows control over the middle table (you can have more than just the FK fields)
  2. Allowing a simple `games = apgorm.ManyToMany(User)` would make it difficult for the User table to have `games` without breaking static type checking
+ 3. It would be difficult to support both methods; A simple ManyToMany and a more customizable one. If I were to switch to a simpler version, it would come at the cost of being able to control other aspects of it.
 
 ## Usage
 ManyToMany's can be used like this:
