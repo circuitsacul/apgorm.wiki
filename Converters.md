@@ -30,13 +30,11 @@ Now you can do this:
 ```py
 car = await Car.fetch(carid=1)
 print(car)  # -> <Car carid:1 status:CarStatus.STAND_STILL>
-print(car.status.v)  # -> CarStatus.STAND_STILL
-print(car.status._value)  # -> 0
+print(car.status)  # -> CarStatus.STAND_STILL
 
-car.status.v = CarStatus.FLYING
+car.status = CarStatus.FLYING
 await car.save()
-print(car.status.v)  # -> CarStatus.FLYING
-print(car.status._value)  # -> 2
+print(car.status)  # -> CarStatus.FLYING
 ```
 
 ## Custom Converters
