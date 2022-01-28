@@ -49,7 +49,7 @@ print(user)  # -> <User name:"Me">
 
 Change the user name:
 ```py
-user.name.v = "New Me"
+user.name = "New Me"
 await user.save()
 print(user)  # -> <User name:"New Me">
 ```
@@ -72,7 +72,7 @@ print(user_copy == user)  # -> True
 
 Also, updating one model won't update copies of it:
 ```py
-user_copy.name.v = "New New Me"
+user_copy.name = "New New Me"
 await user_copy.save()
 print(user_copy, user) # -> <User name:"New New Me"> <User name:"New Me">
 ```
