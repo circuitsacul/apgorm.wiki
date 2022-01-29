@@ -20,4 +20,9 @@ query = User.update_query()
 query.where(User.nickname.is_null)
 query.set(nickname=User.name)  # set their nickname to their name
 await query.execute()
+
+# the .where() part of the query can accept raw sql (as done above), or it can accept kwargs:
+query = User.delete_query()
+query.where(nickname="Bad User")
+await query.execute()
 ```
