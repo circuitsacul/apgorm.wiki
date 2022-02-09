@@ -67,8 +67,19 @@ class NonNullArrayC(apgorm.Converter[Sequence[Optional[_T]], Sequence[_T]], Gene
         return cast("Sequence[_T]", value)
 
 
+# without type hints
+class NonNullArrayC(apgorm.Converter):
+    def to_stored(self, value):
+        return value
+
+    def from_stored(self, value):
+        assert None not in value
+        return value
+
 non_null_array = types.Array(types.Int()).with_converter(NonNullArrayC)
 ```
+
+Note: In this case, the converter exists mostly for the sake of type-checkers. If you don't type-hint, then you probably don't need to worry about this; Just don't store None inside the array.
 
 ## A Word of Caution
 You have to be careful when using converters, as apgorm's support for them isn't perfect. If a field is converted, there's no garantee that you can use that converted value elsewhere. `User.fetch(id=myuser.id)` might fail if the `id` field has a converter. You might have to do `User.fetch(id=int(myuser.id))`. Just keep this in mind. Converters work best for things like converting a `Decimal` to an `int`, since `asyncpg` will accept both for a numeric field.
