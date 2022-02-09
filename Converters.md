@@ -53,3 +53,22 @@ Now, you can use the convert in a field:
 ```py
 int_as_str_field = Int().field().with_converter(IntStrConverter)
 ```
+
+## Non-null Array
+By default, `types.Array(...)` returns a `Sequence[... | None]`. If you don't want the values to be nullable, you can use converters:
+
+```py
+class NonNullArrayC(apgorm.Converter[Sequence[Optional[_T]], Sequence[_T]], Generic[_T]):
+    def to_stored(self, value: Sequence[_T]) -> Sequence[_T]:
+        return value
+
+    def from_stored(self, value: Sequence[Optional[_T]]) -> Sequence[_T]:
+        assert None not in value
+        return cast("Sequence[_T]", value)
+
+
+non_null_array = types.Array(types.Int()).with_converter(NonNullArrayC)
+```
+
+## A Word of Caution
+You have to be careful when using converters, as apgorm's support for them isn't perfect. If a field is converted, there's no garantee that you can use that converted value elsewhere. `User.fetch(id=myuser.id)` might fail if the `id` field has a converter. You might have to do `User.fetch(id=int(myuser.id))`. Just keep this in mind. Converters work best for things like converting a `Decimal` to an `int`, since `asyncpg` will accept both for a numeric field.
