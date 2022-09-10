@@ -22,7 +22,7 @@ class User(apgorm.Model):
 
 If you wanted to increase the length of `name` to say, 64, simply editing the field won't work (apgorm won't detect any changes in type parameters). So, after changing the length to 64, you would call `db.create_migrations(allow_empty=True)`. This will create a new migration with an empty `migrations.sql` file (assuming it didn't detect any changes). Now, you can open that file and modify it to say this:
 ```sql
-ALTER TABLE users ALTER COLUMN name SET DATA TYPE VARCHAR(64) USING name::VARCHAR(64)
+ALTER TABLE users ALTER COLUMN name SET DATA TYPE VARCHAR(64) USING name::VARCHAR(64);
 ```
 Now, you can call `await db.apply_migrations()` and the datatype will be changed.
 
