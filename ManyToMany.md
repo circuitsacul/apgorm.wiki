@@ -11,7 +11,7 @@ ManyToMany's can be used like this:
 class User(apgorm.Model):
     id_ = Serial().field()
 
-    games = apgorm.ManyToMany(
+    games = apgorm.ManyToMany["Player", "Game"](
         "id_",  # the field on *this* model
         "players.userid",  # the field on the middle table that references users.id_
         "players.gameid",  # the field on the middle table that references games.id_
@@ -24,7 +24,9 @@ class User(apgorm.Model):
 class Game(apgorm.Model):
     id_ = Serial().field()
 
-    users = apgorm.ManyToMany("id_", "players.gameid", "players.userid", "users.id_")
+    users = apgorm.ManyToMany["Player", "User"](
+        "id_", "players.gameid", "players.userid", "users.id_"
+    )
 
     primary_key = (id_)
 
